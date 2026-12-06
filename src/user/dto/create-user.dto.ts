@@ -1,15 +1,20 @@
 import { Field, InputType } from '@nestjs/graphql';
-import { IsEnum, IsString, Length } from 'class-validator';
-import { Role } from 'src/enums/role.enum';
+import { IsEmail, IsString, Length, MinLength } from 'class-validator';
 
 @InputType()
 export class CreateUserInput {
   @IsString()
   @Length(2, 64)
   @Field()
-  name: string;
+  name!: string;
 
-  @IsEnum(Role)
-  @Field(() => Role)
-  role: Role;
+  @IsString()
+  @IsEmail()
+  @Field()
+  email!: string;
+
+  @IsString()
+  @MinLength(3)
+  @Field()
+  password!: string;
 }

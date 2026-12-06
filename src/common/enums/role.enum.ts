@@ -1,8 +1,6 @@
 import { registerEnumType } from '@nestjs/graphql';
-
-export enum Role {
-  ADMIN = 'ADMIN',
-  USER = 'USER',
-}
+import { Role } from 'generated/prisma';
 
 registerEnumType(Role, { name: 'Role' });
+
+export { Role };
